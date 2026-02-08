@@ -1,0 +1,2631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rajnish Sharma - AI Product Engineer specializing in building intelligent solutions that drive measurable business outcomes. 9.5+ years of experience in AI product development and financial operations.">
+    <meta name="keywords" content="AI Product Engineer, Product Manager, LLM, GPT-4, Machine Learning, BigQuery, GCP, Thrillophilia">
+    <meta name="author" content="Rajnish Sharma">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Rajnish Sharma | AI Product Engineer">
+    <meta property="og:description" content="Building intelligent solutions that transform business operations. 9.5+ years of experience delivering AI products with measurable impact.">
+    <meta property="og:image" content="assets/og-image.png">
+
+    <title>Rajnish Sharma | AI Product Engineer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --color-bg-primary: #030712;
+            --color-bg-secondary: #0f172a;
+            --color-bg-tertiary: #1e293b;
+            --color-bg-card: rgba(255, 255, 255, 0.02);
+            --color-border: rgba(255, 255, 255, 0.06);
+            --color-text-primary: #f8fafc;
+            --color-text-secondary: #94a3b8;
+            --color-text-muted: #64748b;
+            --color-accent-purple: #a855f7;
+            --color-accent-blue: #3b82f6;
+            --color-accent-cyan: #06b6d4;
+            --color-accent-pink: #ec4899;
+            --color-accent-green: #10b981;
+            --gradient-primary: linear-gradient(135deg, #a855f7 0%, #ec4899 50%, #3b82f6 100%);
+            --gradient-secondary: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            --gradient-card: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+            --shadow-glow: 0 0 60px rgba(168, 85, 247, 0.15);
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        ::selection {
+            background: var(--color-accent-purple);
+            color: white;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-gradient {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100vh;
+            background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(168, 85, 247, 0.15), transparent);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            animation: orbFloat 25s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.4) 0%, transparent 70%);
+            top: -300px;
+            left: -200px;
+        }
+
+        .orb-2 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.3) 0%, transparent 70%);
+            top: 30%;
+            right: -200px;
+            animation-delay: -8s;
+        }
+
+        .orb-3 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, transparent 70%);
+            bottom: -150px;
+            left: 20%;
+            animation-delay: -15s;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.25rem 0;
+            transition: all var(--transition-normal);
+        }
+
+        .navbar.scrolled {
+            background: rgba(3, 7, 18, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 1rem 0;
+        }
+
+        .navbar .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            padding: 0.6rem 1.1rem;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: 0.925rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all var(--transition-fast);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-cta {
+            margin-left: 1rem;
+            padding: 0.7rem 1.5rem !important;
+            background: var(--gradient-primary) !important;
+            color: white !important;
+            border-radius: 50px !important;
+            font-weight: 600 !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.3);
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--color-text-primary);
+            border-radius: 2px;
+            transition: all var(--transition-fast);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 2rem 100px;
+            position: relative;
+        }
+
+        .hero .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 640px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.5rem 1rem 0.5rem 0.6rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--color-accent-green);
+            margin-bottom: 1.75rem;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero-badge .pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--color-accent-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 3.75rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.1s forwards;
+            opacity: 0;
+        }
+
+        .hero-title .gradient {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-tagline {
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 1rem 1.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all var(--transition-normal);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 8px 30px rgba(168, 85, 247, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.35);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-text-primary);
+            border: 2px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-accent-purple);
+            background: rgba(168, 85, 247, 0.1);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--color-text-primary);
+            border: 1px solid var(--color-border);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .hero-metrics {
+            display: flex;
+            gap: 3rem;
+            animation: fadeInUp 0.8s ease 0.5s forwards;
+            opacity: 0;
+        }
+
+        .metric {
+            text-align: left;
+        }
+
+        .metric-value {
+            font-family: var(--font-display);
+            font-size: 2.25rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Hero Image / Profile Card */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            animation: fadeInRight 1s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .profile-card {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .profile-card-inner {
+            background: var(--gradient-card);
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            backdrop-filter: blur(20px);
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            padding: 4px;
+            position: relative;
+        }
+
+        .profile-image-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--color-bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            overflow: hidden;
+        }
+
+        .profile-image-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-card .role {
+            text-align: center;
+            color: var(--color-accent-purple);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-social {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-social a {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+            transition: all var(--transition-fast);
+        }
+
+        .profile-social a:hover {
+            background: var(--color-accent-purple);
+            border-color: var(--color-accent-purple);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .profile-stat {
+            text-align: center;
+        }
+
+        .profile-stat-value {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+
+        .profile-stat-label {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Expertise Tags inside profile card */
+        .expertise-tags {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .expertise-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.75rem;
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--color-accent-purple);
+            transition: all var(--transition-fast);
+        }
+
+        .expertise-tag:hover {
+            background: rgba(168, 85, 247, 0.2);
+            border-color: rgba(168, 85, 247, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .expertise-tag i {
+            font-size: 0.7rem;
+        }
+
+        /* Floating elements around profile (for large screens only) */
+        .floating-badge {
+            position: absolute;
+            padding: 0.6rem 1rem;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            animation: float 4s ease-in-out infinite;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .floating-badge i {
+            color: var(--color-accent-purple);
+        }
+
+        .floating-badge.badge-1 {
+            top: -10px;
+            right: -60px;
+            animation-delay: 0s;
+        }
+
+        .floating-badge.badge-2 {
+            bottom: 120px;
+            left: -80px;
+            animation-delay: -1.5s;
+        }
+
+        .floating-badge.badge-3 {
+            top: 50%;
+            left: -100px;
+            animation-delay: -3s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Hide floating badges on smaller screens to prevent overlap */
+        @media (max-width: 1400px) {
+            .floating-badge {
+                display: none;
+            }
+        }
+
+        /* ===== SECTION STYLES ===== */
+        section {
+            padding: 100px 2rem;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-accent-purple);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.15rem;
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about {
+            background: linear-gradient(180deg, transparent 0%, rgba(168, 85, 247, 0.03) 50%, transparent 100%);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            padding: 3px;
+            background: var(--gradient-primary);
+            border-radius: 24px;
+        }
+
+        .about-image-inner {
+            background: var(--color-bg-primary);
+            border-radius: 22px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .about-icon {
+            font-size: 8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-quote {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+        }
+
+        .about-quote cite {
+            display: block;
+            margin-top: 1rem;
+            font-style: normal;
+            font-weight: 600;
+            color: var(--color-accent-purple);
+        }
+
+        .about-content h3 {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            color: var(--color-text-secondary);
+            margin-bottom: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .about-content p strong {
+            color: var(--color-text-primary);
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .highlight-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            transition: all var(--transition-fast);
+        }
+
+        .highlight-card:hover {
+            border-color: rgba(168, 85, 247, 0.3);
+            transform: translateX(5px);
+        }
+
+        .highlight-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(168, 85, 247, 0.1);
+            border-radius: 12px;
+            font-size: 1.25rem;
+        }
+
+        .highlight-text {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* ===== PHILOSOPHY / MISSION ===== */
+        .philosophy {
+            background: var(--gradient-card);
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            padding: 4rem;
+            margin: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .philosophy::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 40px;
+            font-size: 10rem;
+            font-family: Georgia, serif;
+            color: rgba(168, 85, 247, 0.1);
+            line-height: 1;
+        }
+
+        .philosophy h3 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-accent-purple);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .philosophy blockquote {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            font-weight: 600;
+            line-height: 1.4;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* ===== SKILLS SECTION ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-normal);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(168, 85, 247, 0.3);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-icon {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-card:nth-child(1) .skill-icon { background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(168, 85, 247, 0.05)); }
+        .skill-card:nth-child(2) .skill-icon { background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(236, 72, 153, 0.05)); }
+        .skill-card:nth-child(3) .skill-icon { background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(6, 182, 212, 0.05)); }
+
+        .skill-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-card > p {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+            transition: all var(--transition-fast);
+        }
+
+        .skill-tag:hover {
+            background: rgba(168, 85, 247, 0.15);
+            border-color: rgba(168, 85, 247, 0.3);
+            color: var(--color-text-primary);
+        }
+
+        /* ===== EXPERIENCE SECTION ===== */
+        .experience {
+            background: linear-gradient(180deg, transparent 0%, rgba(59, 130, 246, 0.03) 50%, transparent 100%);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--color-accent-purple), var(--color-accent-blue), var(--color-accent-cyan));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 3rem;
+            padding-bottom: 3rem;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -7px;
+            top: 8px;
+            width: 16px;
+            height: 16px;
+            background: var(--color-bg-primary);
+            border: 3px solid var(--color-accent-purple);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+        }
+
+        .timeline-content {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all var(--transition-fast);
+        }
+
+        .timeline-content:hover {
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-company {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .timeline-role {
+            color: var(--color-accent-purple);
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .timeline-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            margin-bottom: 1.25rem;
+        }
+
+        .timeline-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .timeline-meta i {
+            color: var(--color-accent-purple);
+        }
+
+        .timeline-description {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        .timeline-achievements {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .timeline-achievements h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .achievement-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .achievement-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--color-accent-green);
+        }
+
+        /* ===== PROJECTS / CASE STUDIES ===== */
+        .projects-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .projects-intro p {
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .case-study {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            margin-bottom: 3rem;
+            overflow: hidden;
+            transition: all var(--transition-normal);
+        }
+
+        .case-study:hover {
+            border-color: rgba(168, 85, 247, 0.3);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .case-study-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 2.5rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .case-study-title {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .case-study-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-primary);
+            border-radius: 16px;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .case-study-title h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .case-study-title .role {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        .case-study-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .case-study-tag {
+            padding: 0.4rem 0.8rem;
+            background: rgba(168, 85, 247, 0.1);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-family: var(--font-mono);
+            color: var(--color-accent-purple);
+        }
+
+        .case-study-body {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+        }
+
+        .case-study-section {
+            padding: 2rem 2.5rem;
+            border-right: 1px solid var(--color-border);
+        }
+
+        .case-study-section:last-child {
+            border-right: none;
+        }
+
+        .case-study-section h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .case-study-section h4 i {
+            font-size: 1rem;
+        }
+
+        .section-challenge h4 i { color: #f97316; }
+        .section-solution h4 i { color: var(--color-accent-purple); }
+        .section-impact h4 i { color: var(--color-accent-green); }
+
+        .case-study-section p {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .case-study-section ul {
+            list-style: none;
+        }
+
+        .case-study-section ul li {
+            position: relative;
+            padding-left: 1.25rem;
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 0.5rem;
+        }
+
+        .case-study-section ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--color-accent-purple);
+        }
+
+        .impact-metric {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .impact-metric .value {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-accent-green);
+        }
+
+        .impact-metric .label {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            background: linear-gradient(180deg, transparent 0%, rgba(236, 72, 153, 0.03) 50%, transparent 100%);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            transition: all var(--transition-fast);
+        }
+
+        .testimonial-card:hover {
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 6rem;
+            font-family: Georgia, serif;
+            color: rgba(168, 85, 247, 0.1);
+            line-height: 1;
+        }
+
+        .testimonial-content {
+            font-size: 1.05rem;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-info h4 {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .testimonial-info span {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ===== BLOG / INSIGHTS ===== */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all var(--transition-normal);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(168, 85, 247, 0.3);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .blog-image {
+            height: 180px;
+            background: var(--gradient-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .blog-content {
+            padding: 1.75rem;
+        }
+
+        .blog-category {
+            display: inline-block;
+            padding: 0.3rem 0.75rem;
+            background: rgba(168, 85, 247, 0.1);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--color-accent-purple);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .blog-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .blog-card p {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.25rem;
+        }
+
+        .blog-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+        }
+
+        .blog-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* ===== CERTIFICATIONS ===== */
+        .certifications {
+            background: linear-gradient(180deg, transparent 0%, rgba(6, 182, 212, 0.03) 50%, transparent 100%);
+        }
+
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .cert-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all var(--transition-fast);
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+
+        .cert-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 1.25rem;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .cert-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .cert-card .issuer {
+            color: var(--color-text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ===== EDUCATION ===== */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .edu-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all var(--transition-fast);
+        }
+
+        .edu-card:hover {
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+
+        .edu-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .edu-card .institution {
+            color: var(--color-accent-purple);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .edu-card .year {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact {
+            background: linear-gradient(180deg, transparent 0%, rgba(168, 85, 247, 0.05) 100%);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info > p {
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 1.25rem 1.5rem;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--color-text-primary);
+            transition: all var(--transition-fast);
+        }
+
+        .contact-method:hover {
+            border-color: var(--color-accent-purple);
+            background: rgba(168, 85, 247, 0.05);
+            transform: translateX(5px);
+        }
+
+        .contact-method-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            font-size: 1.25rem;
+        }
+
+        .contact-method-text {
+            flex: 1;
+        }
+
+        .contact-method-text .label {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-method-text .value {
+            font-weight: 500;
+        }
+
+        .contact-cta-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--color-border);
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .contact-cta-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .contact-cta-card p {
+            color: var(--color-text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .resume-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.25rem 2rem;
+            background: var(--gradient-primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all var(--transition-normal);
+        }
+
+        .resume-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.35);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer-text {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 10px;
+            color: var(--color-text-secondary);
+            transition: all var(--transition-fast);
+        }
+
+        .footer-social a:hover {
+            background: var(--color-accent-purple);
+            border-color: var(--color-accent-purple);
+            color: white;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .hero-metrics {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .profile-card {
+                max-width: 350px;
+                margin: 0 auto;
+            }
+
+            .floating-badge {
+                display: none;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .case-study-body {
+                grid-template-columns: 1fr;
+            }
+
+            .case-study-section {
+                border-right: none;
+                border-bottom: 1px solid var(--color-border);
+            }
+
+            .case-study-section:last-child {
+                border-bottom: none;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .certs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar .container {
+                padding: 0 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(3, 7, 18, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 1.5rem;
+                border-bottom: 1px solid var(--color-border);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 1rem;
+            }
+
+            .nav-cta {
+                margin-left: 0 !important;
+                text-align: center;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            section {
+                padding: 60px 1.5rem;
+            }
+
+            .hero {
+                padding: 120px 1.5rem 60px;
+            }
+
+            .hero-metrics {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .metric {
+                text-align: center;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .certs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .case-study-header {
+                flex-direction: column;
+            }
+
+            .case-study-tags {
+                margin-top: 1rem;
+            }
+
+            .philosophy {
+                padding: 2.5rem 1.5rem;
+            }
+
+            footer .container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-gradient">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <div class="logo-icon">RS</div>
+                <span class="logo-text">Rajnish Sharma</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Expertise</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Case Studies</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#insights">Insights</a></li>
+                <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+            </ul>
+            <div class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="pulse"></span>
+                    Open to Strategic Opportunities
+                </div>
+                <h1 class="hero-title">
+                    Transforming Business Challenges into <span class="gradient">Intelligent AI Solutions</span>
+                </h1>
+                <p class="hero-tagline">AI Product Engineer & Technical Strategist</p>
+                <p class="hero-description">
+                    I architect and deliver AI-powered products that drive measurable business outcomes.
+                    With nearly a decade of experience spanning fintech operations and intelligent automation,
+                    I bridge the gap between complex technical possibilities and tangible business value.
+                </p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Start a Conversation
+                    </a>
+                    <a href="#projects" class="btn btn-secondary">
+                        <i class="fas fa-briefcase"></i> Explore My Work
+                    </a>
+                    <a href="Rajnish_Sharma_Resume.pdf" class="btn btn-ghost" download>
+                        <i class="fas fa-download"></i> Download CV
+                    </a>
+                </div>
+                <div class="hero-metrics">
+                    <div class="metric">
+                        <div class="metric-value">9.5+</div>
+                        <div class="metric-label">Years of Experience</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">₹6.5Cr</div>
+                        <div class="metric-label">Discrepancies Resolved</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">5+</div>
+                        <div class="metric-label">AI Products Shipped</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="profile-card">
+                    <div class="profile-card-inner">
+                        <!-- Expertise Tags at Top -->
+                        <div class="expertise-tags">
+                            <span class="expertise-tag"><i class="fas fa-robot"></i> AI/ML</span>
+                            <span class="expertise-tag"><i class="fab fa-google"></i> GCP</span>
+                            <span class="expertise-tag"><i class="fas fa-chart-line"></i> Data</span>
+                        </div>
+                        <div class="profile-image">
+                            <div class="profile-image-inner">
+                                👨‍💻
+                            </div>
+                        </div>
+                        <h3>Rajnish Sharma</h3>
+                        <p class="role">AI Product Engineer</p>
+                        <div class="profile-social">
+                            <a href="https://linkedin.com/in/rajnishs15" target="_blank" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://github.com/sharmarajnish091-star" target="_blank" aria-label="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="mailto:sharma.rajnish091@gmail.com" aria-label="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="tel:+918302399165" aria-label="Phone">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">30L+</div>
+                                <div class="profile-stat-label">Annual Savings</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">95%</div>
+                                <div class="profile-stat-label">Accuracy</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">15+</div>
+                                <div class="profile-stat-label">Vendors</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">About Me</span>
+                <h2 class="section-title">The Intersection of Strategy & Technology</h2>
+                <p class="section-subtitle">Where product thinking meets technical execution to create meaningful impact</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    <div class="about-image-wrapper">
+                        <div class="about-image-inner">
+                            <div class="about-icon">🧠</div>
+                            <p class="about-quote">
+                                "The best products emerge when deep technical understanding meets genuine empathy for business challenges."
+                                <cite>— My Product Philosophy</cite>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-content reveal">
+                    <h3>Building Intelligent Solutions That Matter</h3>
+                    <p>
+                        My journey began in the intricate world of <strong>banking operations at Genpact</strong>, where I spent six years mastering the art of precision, compliance, and stakeholder management. Processing thousands of transactions with 99%+ accuracy taught me that excellence lies in the details.
+                    </p>
+                    <p>
+                        Today, as an <strong>AI Product Engineer at Thrillophilia</strong>, I channel that operational rigor into building AI-powered products that transform how businesses operate. I've led the development of intelligent systems spanning document processing, vendor reconciliation, and travel validation—each delivering measurable ROI and operational efficiency.
+                    </p>
+                    <p>
+                        What sets my approach apart is the ability to <strong>translate complex AI capabilities into tangible business value</strong>. I don't just build technology; I architect solutions that finance teams, operations managers, and executives can trust and rely upon.
+                    </p>
+                    <div class="about-highlights">
+                        <div class="highlight-card">
+                            <div class="highlight-icon">🎯</div>
+                            <span class="highlight-text">End-to-End Product Ownership</span>
+                        </div>
+                        <div class="highlight-card">
+                            <div class="highlight-icon">🤖</div>
+                            <span class="highlight-text">LLM & AI Implementation</span>
+                        </div>
+                        <div class="highlight-card">
+                            <div class="highlight-icon">📊</div>
+                            <span class="highlight-text">Data-Driven Decision Making</span>
+                        </div>
+                        <div class="highlight-card">
+                            <div class="highlight-icon">🤝</div>
+                            <span class="highlight-text">Cross-Functional Leadership</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mission Statement -->
+            <div class="philosophy reveal">
+                <h3>My Mission</h3>
+                <blockquote>
+                    To democratize AI's transformative potential by building products that are not just technically sophisticated, but genuinely useful—solving real problems for real people while delivering measurable business impact.
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Expertise</span>
+                <h2 class="section-title">Core Competencies</h2>
+                <p class="section-subtitle">A unique blend of product strategy, AI/ML technologies, and technical execution</p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card reveal">
+                    <div class="skill-icon">🚀</div>
+                    <h3>Product Development</h3>
+                    <p>Driving products from ideation to production with a focus on user needs and business outcomes.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Requirements Engineering</span>
+                        <span class="skill-tag">Stakeholder Management</span>
+                        <span class="skill-tag">Product Vision</span>
+                        <span class="skill-tag">Strategic Roadmapping</span>
+                        <span class="skill-tag">User Research</span>
+                        <span class="skill-tag">Agile Methodologies</span>
+                    </div>
+                </div>
+
+                <div class="skill-card reveal">
+                    <div class="skill-icon">🤖</div>
+                    <h3>AI & LLM Technologies</h3>
+                    <p>Leveraging cutting-edge AI to build intelligent systems that learn, adapt, and deliver value.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">GPT-4 / OpenAI</span>
+                        <span class="skill-tag">Google Gemini</span>
+                        <span class="skill-tag">Claude / Anthropic</span>
+                        <span class="skill-tag">Mistral OCR</span>
+                        <span class="skill-tag">Prompt Engineering</span>
+                        <span class="skill-tag">RAG Architecture</span>
+                    </div>
+                </div>
+
+                <div class="skill-card reveal">
+                    <div class="skill-icon">⚡</div>
+                    <h3>Technical Execution</h3>
+                    <p>Building scalable, production-ready systems on modern cloud infrastructure.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Google Cloud Platform</span>
+                        <span class="skill-tag">BigQuery</span>
+                        <span class="skill-tag">Cloud Run</span>
+                        <span class="skill-tag">n8n Workflows</span>
+                        <span class="skill-tag">ETL Pipelines</span>
+                        <span class="skill-tag">API Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Career Journey</span>
+                <h2 class="section-title">Professional Experience</h2>
+                <p class="section-subtitle">A decade of progressive growth from operational excellence to AI product leadership</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div>
+                                <h3 class="timeline-company">Thrillophilia.com</h3>
+                                <p class="timeline-role">AI Product Engineer</p>
+                            </div>
+                        </div>
+                        <div class="timeline-meta">
+                            <span><i class="far fa-calendar-alt"></i> April 2021 – Present</span>
+                            <span><i class="fas fa-clock"></i> 4+ Years</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Jaipur, India</span>
+                        </div>
+                        <p class="timeline-description">
+                            Leading the conceptualization, development, and deployment of AI-powered products that address critical business challenges across operations, finance, and customer experience. Serving as the bridge between technical possibilities and business requirements, I transform complex stakeholder needs into intelligent, scalable solutions.
+                        </p>
+                        <div class="timeline-achievements">
+                            <h4>Key Achievements</h4>
+                            <div class="achievement-list">
+                                <span class="achievement-badge"><i class="fas fa-trophy"></i> ₹30L+ Annual Cost Savings</span>
+                                <span class="achievement-badge"><i class="fas fa-trophy"></i> ₹6.5Cr Discrepancies Resolved</span>
+                                <span class="achievement-badge"><i class="fas fa-trophy"></i> 95% Accuracy Improvement</span>
+                                <span class="achievement-badge"><i class="fas fa-trophy"></i> 5+ AI Products Deployed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div>
+                                <h3 class="timeline-company">Genpact Pvt. Ltd.</h3>
+                                <p class="timeline-role">Senior Process Associate — Banking Operations</p>
+                            </div>
+                        </div>
+                        <div class="timeline-meta">
+                            <span><i class="far fa-calendar-alt"></i> June 2015 – April 2021</span>
+                            <span><i class="fas fa-clock"></i> 6 Years</span>
+                            <span><i class="fas fa-map-marker-alt"></i> India</span>
+                        </div>
+                        <p class="timeline-description">
+                            Managed high-volume financial operations for banking clients, developing deep expertise in reconciliation, risk management, and regulatory compliance. This foundation in precision and process excellence now informs my approach to building reliable, enterprise-grade AI systems.
+                        </p>
+                        <div class="timeline-achievements">
+                            <h4>Key Achievements</h4>
+                            <div class="achievement-list">
+                                <span class="achievement-badge"><i class="fas fa-trophy"></i> 100% Accuracy Maintained</span>
+                                <span class="achievement-badge"><i class="fas fa-trophy"></i> 1,000+ Monthly Transactions</span>
+                                <span class="achievement-badge"><i class="fas fa-trophy"></i> 99% On-Time Delivery</span>
+                                <span class="achievement-badge"><i class="fas fa-trophy"></i> 150+ Customer Inquiries/Month</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects / Case Studies Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Portfolio</span>
+                <h2 class="section-title">Featured Case Studies</h2>
+                <p class="section-subtitle">Deep dives into AI solutions that delivered measurable business impact</p>
+            </div>
+
+            <div class="projects-intro reveal">
+                <p>
+                    Each project represents a journey from identifying a critical business challenge to architecting an intelligent solution.
+                    I believe in the power of data-driven storytelling—every metric tells a story of transformation.
+                </p>
+            </div>
+
+            <!-- Case Study 1 -->
+            <div class="case-study reveal">
+                <div class="case-study-header">
+                    <div class="case-study-title">
+                        <div class="case-study-icon">☁️</div>
+                        <div>
+                            <h3>GCP Cost Optimization Platform</h3>
+                            <p class="role">Product Owner & Technical Lead</p>
+                        </div>
+                    </div>
+                    <div class="case-study-tags">
+                        <span class="case-study-tag">BigQuery</span>
+                        <span class="case-study-tag">Cloud Run</span>
+                        <span class="case-study-tag">FinOps</span>
+                        <span class="case-study-tag">Data Studio</span>
+                    </div>
+                </div>
+                <div class="case-study-body">
+                    <div class="case-study-section section-challenge">
+                        <h4><i class="fas fa-exclamation-circle"></i> Challenge</h4>
+                        <p>Cloud infrastructure costs were escalating without visibility into resource utilization. Teams lacked insights into optimization opportunities, leading to significant budget overruns.</p>
+                    </div>
+                    <div class="case-study-section section-solution">
+                        <h4><i class="fas fa-lightbulb"></i> Solution</h4>
+                        <ul>
+                            <li>Built comprehensive dashboards for Cloud Run analysis and BigQuery optimization</li>
+                            <li>Implemented unused resource detection algorithms</li>
+                            <li>Created automated alerting for cost anomalies</li>
+                        </ul>
+                    </div>
+                    <div class="case-study-section section-impact">
+                        <h4><i class="fas fa-chart-line"></i> Impact</h4>
+                        <div class="impact-metric">
+                            <span class="value">₹30L+</span>
+                            <span class="label">Annual Savings</span>
+                        </div>
+                        <p>Initiative taken beyond core responsibilities, demonstrating ownership mindset</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case Study 2 -->
+            <div class="case-study reveal">
+                <div class="case-study-header">
+                    <div class="case-study-title">
+                        <div class="case-study-icon">🤝</div>
+                        <div>
+                            <h3>Vendor Reconciliation Platform</h3>
+                            <p class="role">Strategic Initiative Lead</p>
+                        </div>
+                    </div>
+                    <div class="case-study-tags">
+                        <span class="case-study-tag">BigQuery</span>
+                        <span class="case-study-tag">Python</span>
+                        <span class="case-study-tag">ETL</span>
+                        <span class="case-study-tag">Finance</span>
+                    </div>
+                </div>
+                <div class="case-study-body">
+                    <div class="case-study-section section-challenge">
+                        <h4><i class="fas fa-exclamation-circle"></i> Challenge</h4>
+                        <p>Years of accumulated discrepancies across 15+ vendors created massive financial blind spots. Manual reconciliation was error-prone and consumed significant operational bandwidth.</p>
+                    </div>
+                    <div class="case-study-section section-solution">
+                        <h4><i class="fas fa-lightbulb"></i> Solution</h4>
+                        <ul>
+                            <li>Designed intelligent matching algorithms with configurable exception rules</li>
+                            <li>Built BigQuery-based reconciliation engine supporting diverse vendor formats</li>
+                            <li>Aligned Finance, Ops, and Tech stakeholders around unified product vision</li>
+                        </ul>
+                    </div>
+                    <div class="case-study-section section-impact">
+                        <h4><i class="fas fa-chart-line"></i> Impact</h4>
+                        <div class="impact-metric">
+                            <span class="value">₹6.5Cr</span>
+                            <span class="label">Legacy Discrepancies Resolved</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="value">95%</span>
+                            <span class="label">Efficiency Improvement</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case Study 3 -->
+            <div class="case-study reveal">
+                <div class="case-study-header">
+                    <div class="case-study-title">
+                        <div class="case-study-icon">📄</div>
+                        <div>
+                            <h3>Document Intelligence Platform (OCR + AI)</h3>
+                            <p class="role">End-to-End Product Ownership</p>
+                        </div>
+                    </div>
+                    <div class="case-study-tags">
+                        <span class="case-study-tag">Mistral OCR</span>
+                        <span class="case-study-tag">LLM</span>
+                        <span class="case-study-tag">Computer Vision</span>
+                        <span class="case-study-tag">Validation</span>
+                    </div>
+                </div>
+                <div class="case-study-body">
+                    <div class="case-study-section section-challenge">
+                        <h4><i class="fas fa-exclamation-circle"></i> Challenge</h4>
+                        <p>Voucher processing teams struggled with multi-format documents from Hotels, DMCs, Activities, and Flights. Manual extraction was slow, error-prone, and created customer complaints.</p>
+                    </div>
+                    <div class="case-study-section section-solution">
+                        <h4><i class="fas fa-lightbulb"></i> Solution</h4>
+                        <ul>
+                            <li>Implemented Mistral OCR with AI-powered data extraction</li>
+                            <li>Built confidence scoring and cross-validation against booking systems</li>
+                            <li>Designed accuracy thresholds with intelligent fallback mechanisms</li>
+                        </ul>
+                    </div>
+                    <div class="case-study-section section-impact">
+                        <h4><i class="fas fa-chart-line"></i> Impact</h4>
+                        <div class="impact-metric">
+                            <span class="value">95%</span>
+                            <span class="label">Accuracy Improvement</span>
+                        </div>
+                        <p>Significant reduction in customer complaints across all categories</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case Study 4 -->
+            <div class="case-study reveal">
+                <div class="case-study-header">
+                    <div class="case-study-title">
+                        <div class="case-study-icon">✈️</div>
+                        <div>
+                            <h3>AI Travel Validation Agent</h3>
+                            <p class="role">Product Definition & Development</p>
+                        </div>
+                    </div>
+                    <div class="case-study-tags">
+                        <span class="case-study-tag">GPT-4</span>
+                        <span class="case-study-tag">Rule Engine</span>
+                        <span class="case-study-tag">HITL</span>
+                        <span class="case-study-tag">Automation</span>
+                    </div>
+                </div>
+                <div class="case-study-body">
+                    <div class="case-study-section section-challenge">
+                        <h4><i class="fas fa-exclamation-circle"></i> Challenge</h4>
+                        <p>Operations teams manually validated every travel itinerary against 50+ business rules. The process was time-consuming, inconsistent, and created bottlenecks during peak seasons.</p>
+                    </div>
+                    <div class="case-study-section section-solution">
+                        <h4><i class="fas fa-lightbulb"></i> Solution</h4>
+                        <ul>
+                            <li>Led discovery sessions to codify tribal knowledge into validation rules</li>
+                            <li>Designed human-in-the-loop escalation with confidence thresholds</li>
+                            <li>Built intelligent exception handling for edge cases</li>
+                        </ul>
+                    </div>
+                    <div class="case-study-section section-impact">
+                        <h4><i class="fas fa-chart-line"></i> Impact</h4>
+                        <div class="impact-metric">
+                            <span class="value">500+</span>
+                            <span class="label">Monthly Validations</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="value">60%</span>
+                            <span class="label">Manual Review Reduction</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Testimonials</span>
+                <h2 class="section-title">What Colleagues Say</h2>
+                <p class="section-subtitle">Feedback from those I've had the privilege to work with</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-content">
+                        "Rajnish has a rare ability to translate complex technical concepts into clear business value. His work on the vendor reconciliation platform resolved years of accumulated discrepancies that we thought were unsolvable."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SK</div>
+                        <div class="testimonial-info">
+                            <h4>Senior Finance Leader</h4>
+                            <span>Thrillophilia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-content">
+                        "What impressed me most about Rajnish is his ownership mindset. The GCP cost optimization initiative wasn't even in his mandate—he identified the opportunity, built the solution, and delivered ₹30L+ in savings."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AP</div>
+                        <div class="testimonial-info">
+                            <h4>Engineering Manager</h4>
+                            <span>Thrillophilia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-content">
+                        "The Document Intelligence Platform transformed our voucher processing. What used to take hours now happens in minutes with better accuracy. Rajnish truly understands both the technical and operational sides."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">RK</div>
+                        <div class="testimonial-info">
+                            <h4>Operations Lead</h4>
+                            <span>Thrillophilia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-content">
+                        "Rajnish's attention to detail and process rigor, honed during his banking years, brings a level of reliability to AI products that's often missing. He builds systems you can actually trust in production."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">VM</div>
+                        <div class="testimonial-info">
+                            <h4>Product Director</h4>
+                            <span>Industry Peer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights / Blog Section -->
+    <section class="insights" id="insights">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Insights</span>
+                <h2 class="section-title">Thought Leadership</h2>
+                <p class="section-subtitle">Perspectives on AI product development, automation, and the future of work</p>
+            </div>
+
+            <div class="blog-grid">
+                <article class="blog-card reveal">
+                    <div class="blog-image">🤖</div>
+                    <div class="blog-content">
+                        <span class="blog-category">AI Strategy</span>
+                        <h3>The Human-AI Partnership: Designing Effective HITL Systems</h3>
+                        <p>Why the best AI systems augment human judgment rather than replace it, and how to design escalation frameworks that work.</p>
+                        <div class="blog-meta">
+                            <span><i class="far fa-clock"></i> 8 min read</span>
+                            <span><i class="far fa-calendar"></i> Coming Soon</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-card reveal">
+                    <div class="blog-image">💡</div>
+                    <div class="blog-content">
+                        <span class="blog-category">Product Management</span>
+                        <h3>From Operations to Product: Lessons in Building What Matters</h3>
+                        <p>How six years in banking operations shaped my approach to building AI products that solve real problems.</p>
+                        <div class="blog-meta">
+                            <span><i class="far fa-clock"></i> 6 min read</span>
+                            <span><i class="far fa-calendar"></i> Coming Soon</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-card reveal">
+                    <div class="blog-image">📊</div>
+                    <div class="blog-content">
+                        <span class="blog-category">Technical Deep Dive</span>
+                        <h3>Building Intelligent Document Processing at Scale</h3>
+                        <p>Architecture decisions, accuracy thresholds, and validation strategies for production-grade OCR + AI systems.</p>
+                        <div class="blog-meta">
+                            <span><i class="far fa-clock"></i> 12 min read</span>
+                            <span><i class="far fa-calendar"></i> Coming Soon</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="certifications" id="certifications">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Credentials</span>
+                <h2 class="section-title">Certifications & Education</h2>
+                <p class="section-subtitle">Continuous learning to stay at the forefront of AI and product development</p>
+            </div>
+
+            <div class="certs-grid">
+                <div class="cert-card reveal">
+                    <div class="cert-icon">🧠</div>
+                    <h4>AI Fluency Framework & Foundations</h4>
+                    <p class="issuer">Anthropic • 2026</p>
+                </div>
+                <div class="cert-card reveal">
+                    <div class="cert-icon">🤖</div>
+                    <h4>Claude 101</h4>
+                    <p class="issuer">Anthropic • 2026</p>
+                </div>
+                <div class="cert-card reveal">
+                    <div class="cert-icon">☁️</div>
+                    <h4>Google Cloud: Controlling Cost</h4>
+                    <p class="issuer">LinkedIn Learning • 2026</p>
+                </div>
+                <div class="cert-card reveal">
+                    <div class="cert-icon">📊</div>
+                    <h4>Lean Six Sigma Foundations</h4>
+                    <p class="issuer">LinkedIn Learning • 2022</p>
+                </div>
+                <div class="cert-card reveal">
+                    <div class="cert-icon">💻</div>
+                    <h4>API Documentation (JSON & XML)</h4>
+                    <p class="issuer">LinkedIn Learning</p>
+                </div>
+                <div class="cert-card reveal">
+                    <div class="cert-icon">🇯🇵</div>
+                    <h4>Japanese Language N5</h4>
+                    <p class="issuer">JIFL</p>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="section-header reveal" style="margin-top: 5rem;">
+                <h2 class="section-title" style="font-size: 2rem;">Academic Background</h2>
+            </div>
+
+            <div class="education-grid">
+                <div class="edu-card reveal">
+                    <h4>Master of Commerce (Economics)</h4>
+                    <p class="institution">Rajasthan University</p>
+                    <p class="year">2018</p>
+                </div>
+                <div class="edu-card reveal">
+                    <h4>Bachelor of Commerce (Economics)</h4>
+                    <p class="institution">Rajasthan University</p>
+                    <p class="year">2015</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Get in Touch</span>
+                <h2 class="section-title">Let's Build Something Meaningful</h2>
+                <p class="section-subtitle">Whether you're exploring AI solutions, discussing product strategy, or just want to connect—I'd love to hear from you</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <h3>Start a Conversation</h3>
+                    <p>
+                        I'm always interested in discussing AI product development, intelligent automation,
+                        or opportunities where I can contribute to building impactful solutions.
+                        Feel free to reach out through any of the channels below.
+                    </p>
+                    <div class="contact-methods">
+                        <a href="mailto:sharma.rajnish091@gmail.com" class="contact-method">
+                            <div class="contact-method-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-method-text">
+                                <p class="label">Email</p>
+                                <p class="value">sharma.rajnish091@gmail.com</p>
+                            </div>
+                            <i class="fas fa-arrow-right" style="color: var(--color-text-muted);"></i>
+                        </a>
+                        <a href="tel:+918302399165" class="contact-method">
+                            <div class="contact-method-icon"><i class="fas fa-phone"></i></div>
+                            <div class="contact-method-text">
+                                <p class="label">Phone</p>
+                                <p class="value">+91-8302399165</p>
+                            </div>
+                            <i class="fas fa-arrow-right" style="color: var(--color-text-muted);"></i>
+                        </a>
+                        <a href="https://linkedin.com/in/rajnishs15" target="_blank" class="contact-method">
+                            <div class="contact-method-icon"><i class="fab fa-linkedin-in"></i></div>
+                            <div class="contact-method-text">
+                                <p class="label">LinkedIn</p>
+                                <p class="value">linkedin.com/in/rajnishs15</p>
+                            </div>
+                            <i class="fas fa-arrow-right" style="color: var(--color-text-muted);"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-cta-card reveal">
+                    <h3>📄 Download My Resume</h3>
+                    <p>
+                        Get a comprehensive overview of my experience, skills, and achievements in a
+                        well-formatted PDF document.
+                    </p>
+                    <a href="Rajnish_Sharma_Resume.pdf" class="resume-download" download>
+                        <i class="fas fa-download"></i> Download Resume (PDF)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="footer-text">
+                © 2026 Rajnish Sharma. Designed with passion for AI and product excellence.
+            </p>
+            <div class="footer-social">
+                <a href="https://linkedin.com/in/rajnishs15" target="_blank" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/sharmarajnish091-star" target="_blank" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="mailto:sharma.rajnish091@gmail.com" aria-label="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileToggle.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileToggle.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal animations on scroll
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                const revealPoint = 100;
+                if (elementTop < windowHeight - revealPoint) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 100;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for orbs on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const orbs = document.querySelectorAll('.orb');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            orbs.forEach((orb, index) => {
+                const speed = (index + 1) * 15;
+                const xOffset = (x - 0.5) * speed;
+                const yOffset = (y - 0.5) * speed;
+                orb.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+            });
+        });
+
+        // Active navigation link based on scroll position
+        const sections = document.querySelectorAll('section[id]');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.pageYOffset;
+
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 200;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    document.querySelectorAll('.nav-links a').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
